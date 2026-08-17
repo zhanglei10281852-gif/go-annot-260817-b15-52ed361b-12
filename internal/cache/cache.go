@@ -101,7 +101,7 @@ func (c *Cache) Load(step, key string, out interface{}) error {
 
 	raw, err := os.ReadFile(c.path(step, key))
 	if os.IsNotExist(err) {
-		return errors.New(ErrNotFound.Error())
+		return ErrNotFound
 	}
 	if err != nil {
 		return fmt.Errorf("cache: read error: %w", err)
